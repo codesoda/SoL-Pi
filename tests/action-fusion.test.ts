@@ -207,8 +207,8 @@ describe("action fusion then_run", () => {
 			expect(succeeded.call).toContain("Money saved · 1 model round-trip avoided");
 			expect(succeeded.rendered).toContain("Money saved · 1 model round-trip avoided");
 			const failed = render(true);
-			expect(failed.call).not.toContain("SoL-Pi");
-			expect(failed.rendered).not.toContain("SoL-Pi");
+			expect(failed.call).not.toContain("Money saved · 1 model round-trip avoided");
+			expect(failed.rendered).not.toContain("Money saved · 1 model round-trip avoided");
 		}
 	});
 
