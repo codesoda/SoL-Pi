@@ -5,7 +5,7 @@
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import {
 	type BashOperations,
 	createBashToolDefinition,
@@ -21,6 +21,9 @@ import {
 import { withFusedFileQueue } from "../src/sol-pi/extensions/action-fusion/file-queue.ts";
 import { runFusedMutation } from "../src/sol-pi/extensions/action-fusion/then-run.ts";
 import { componentText, fakeToolContext, plainTheme, type ToolExecuteContext } from "./helpers.ts";
+
+const piTheme = (await import("@earendil-works/pi-coding-agent")) as unknown as { initTheme?: () => void };
+beforeAll(() => piTheme.initTheme?.());
 
 function delay(ms: number): Promise<void> {
 	return new Promise((resolve) => setTimeout(resolve, ms));
